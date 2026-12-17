@@ -1,0 +1,109 @@
+
+
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --transition: 250ms ease;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --text: #e6eef8;
+}
+
+/**********Fondo compartido del menu***********/
+body {
+  background: var(--bg, #ffffff) url('../img/day.gif') no-repeat center center fixed;
+  background-size: cover;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+:root[data-theme='dark'] body {
+  background: var(--bg, #0b1220) url('../img/not.gif') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(231, 231, 231, 0.2);
+  z-index: -1;
+  transition: background 0.6s ease;
+}
+
+:root[data-theme='dark'] body::before {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/**********Footer MENU***********/
+.ft_ti{
+  background-color: #333;
+  /*border: 5px solid red;*/
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.img_ti{
+  width: 100px;
+  height: 100px;
+  position: fixed;     
+  left: 0;             
+  bottom: 55px;           
+  transform: translateY(50%); 
+  
+}
+
+
+.texto_footer {
+  margin: 0;
+  line-height: 100px; /* Para centrar verticalmente al lado de la imagen */
+}
+
+
+footer {
+  position: fixed;
+    opacity: 0.8;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center; /* centra verticalmente el contenido dentro del footer */
+  text-align: center;
+  padding: 40px 20px;
+
+  border-top: 2px solid rgba(255,255,255,0.2);
+  padding-top: 40px;
+  
+}
+footer {
+
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  padding-top: 40px;
+  height: 120px; 
+}
+
+footer.pie {
+  position: static;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  height: auto;
+  z-index: auto;
+  display: block;
+  padding: 28px 0;
+  background-color: #ffffff;
+  opacity: 1;
+}
+
+:root[data-theme='dark'] footer.pie {
+  background-color: #000000;
+}
