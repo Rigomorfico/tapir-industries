@@ -17,6 +17,7 @@ const input = Object.fromEntries(
 
 export default defineConfig({
   base: '/',
+  publicDir: 'public',
   build: {
     rollupOptions: { input },
   },
