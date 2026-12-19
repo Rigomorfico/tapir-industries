@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="./assets/tapir-dLu3kFz0.png" />
-  <title>Tapir</title>
+  <link rel="icon" href="/assets/tapir-dLu3kFz0.png" />
+  <title>Reparación de computadoras y celulares en Tepic | Tapir Industries</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
@@ -87,10 +87,106 @@
     .button:hover {
       background: #c07d02;
     }
+  /* block + margin auto: asi la imagen ocupa su propia linea y el logo
+     animado cae debajo. Antes era inline y se ponia a su lado, que es lo
+     que compensaba el <br>. */
   .tp{
+    display: block;
     width: 200px;
     height: 160px;
+    margin: 0 auto;
+  }
 
+  /* Efecto cortina para TI → Tapir Industries */
+  .logo-expandable {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .logo-expandable .letter {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 2ch;
+    transition: opacity 0.3s ease, max-width 0.4s ease;
+  }
+
+  /* El texto desplegado ya trae "Tapir" e "Industries" completos, asi que la
+     T y la I iniciales sobran en cuanto empieza a abrirse la cortina. */
+  .logo-expandable:hover .letter {
+    opacity: 0;
+  }
+
+  /* El estado por clic hace lo mismo de forma permanente: el texto sigue
+     superpuesto, asi que basta con ocultarlas. */
+  .logo-expandable.expanded .letter {
+    opacity: 0;
+  }
+
+  .logo-expandable .expanded-text {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: flex;
+    font-size: 80px;
+    font-weight: bold;
+    color: white;
+    filter: drop-shadow(0 0 10px #FFA500);
+    opacity: 0;
+    transform: translate(-50%, -100%);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .logo-expandable .expanded-part {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 0;
+    transition: max-width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: inherit;
+  }
+
+  .logo-expandable .space {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    transition-delay: 0.3s;
+  }
+
+  .logo-expandable:hover .expanded-text {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .logo-expandable:hover .expanded-part:nth-of-type(1) {
+    max-width: 4em;
+    transition-delay: 0.1s;
+  }
+
+  .logo-expandable:hover .expanded-part:nth-of-type(3) {
+    max-width: 7em;
+    transition-delay: 0.4s;
+  }
+
+  .logo-expandable:hover .space {
+    width: 0.25em;
+  }
+
+  /* Estado expandido permanente */
+  .logo-expandable.expanded .expanded-text {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .logo-expandable.expanded .expanded-part {
+    max-width: 8em;
+  }
+
+  .logo-expandable.expanded .space {
+    width: 0.25em;
   }
  @media (min-width: 993px) and (max-width: 1200px){
 footer {
@@ -138,21 +234,43 @@ footer {
     }
   }
   </style>
-  <script type="module" crossorigin src="./assets/index-H-gm_OIo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DTfaZ9Rz.css">
+  <meta name="description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
+  <link rel="canonical" href="https://tapirindustries.com/">
+  <meta property="og:title" content="Reparación de computadoras y celulares en Tepic | Tapir Industries">
+  <meta property="og:description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
+  <meta property="og:url" content="https://tapirindustries.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tapir Industries">
+  <meta property="og:image" content="https://tapirindustries.com/tapir.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reparación de computadoras y celulares en Tepic | Tapir Industries">
+  <meta name="twitter:description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tapir Industries","url":"https://tapirindustries.com/","logo":"https://tapirindustries.com/tapir.png","telephone":"+523350476514","areaServed":["Tepic, Nayarit","San Cayetano, Nayarit"],"sameAs":["https://www.facebook.com/p/Tapir-Industries-61552082182452/","https://www.instagram.com/tapirindustries"]}</script>
+  <script type="module" crossorigin src="/assets/index-C6kb4ToU.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/style-CPJtZtqY.css">
 </head>
 <body>
  
 
     <main class="content">
         <div class="container">
-          <img src="./assets/tapir-dLu3kFz0.png" class="tp">
-          <div class="logo">TI</div>
-          <h1 >TAPIR INDIUSTRIES</h1>
-          <small>copyright © - 2025</small>
+          <img src="/assets/tapir-dLu3kFz0.png" class="tp">
+          <div class="logo logo-expandable" id="logoTI">
+
+      
+            <span class="letter letter-t">T</span><span class="letter letter-i">I</span>
+            <span class="expanded-text">
+              <span class="expanded-part">Tapir</span>
+              <span class="space"> </span>
+              <span class="expanded-part">Industries</span>
+            </span>
+          </div>
+          <br>
+
+          <small>copyright © - 2026</small>
           <p>Mantenimiento<strong> atencion al cliente y soporte en general.</strong></p><br>
-          <a class="button" href="/pages/menu.html" title="menu">INICIAR</a>
-          <a class="button" href="/carga.html" title="sprite">SPRITE</a>
+          <a class="button" href="pages/menu.html" title="menu">INICIAR</a>
+          <a class="button" href="carga.html" title="sprite">SPRITE</a>
           
         <!--center>
           <button type="button" class="btn" href="/pages/menu.html">
@@ -170,6 +288,16 @@ footer {
         </div>
   </main>
 
+
+  <script>
+    // Efecto cortina TI → Tapir Industries
+    const logoTI = document.getElementById('logoTI');
+    
+    logoTI.addEventListener('click', function(e) {
+      e.preventDefault();
+      this.classList.toggle('expanded');
+    });
+  </script>
 
     <!--style>
       .btn {
