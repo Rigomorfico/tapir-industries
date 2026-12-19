@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reparación de celulares en Tepic | Tapir Industries</title>
+    <title>Celulares</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/menu.css">
   <link rel="icon" href="../img/tapir.png" />
   
   <style>
@@ -141,6 +140,33 @@
     }
 
     
+    /* Fondo modo claro */
+body {
+  background: var(--bg) url('../img/day.gif') 
+              no-repeat center center fixed;
+  background-size: cover;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+/* Fondo modo oscuro */
+:root[data-theme='dark'] body {
+  background: var(--bg) url('../img/not.gif') 
+              no-repeat center center fixed;
+  background-size: cover;
+}
+
+    body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(228, 228, 228, 0.2);
+  transition: background 0.6s ease;
+}
+
+
+:root[data-theme='dark'] body::before {
+  background: rgba(0, 0, 0, 0.5); /* capa oscura */
+}
+
 /*  claro  */
 :root[data-theme='light'] .tooltip-text {
   background-color: rgba(0, 0, 0, 0.8);
@@ -465,23 +491,12 @@
           border: 2px solid red;
         }
     </style>
-  <meta name="description" content="Reparamos celulares: cambio de pantallas y baterías y diagnóstico de fallas. Servicio en Tepic y San Cayetano; solicita una cotización.">
-  <link rel="canonical" href="https://tapirindustries.com/pages/celulares.html">
-  <meta property="og:title" content="Reparación de celulares en Tepic | Tapir Industries">
-  <meta property="og:description" content="Reparamos celulares: cambio de pantallas y baterías y diagnóstico de fallas. Servicio en Tepic y San Cayetano; solicita una cotización.">
-  <meta property="og:url" content="https://tapirindustries.com/pages/celulares.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tapir Industries">
-  <meta property="og:image" content="https://tapirindustries.com/tapir.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Reparación de celulares en Tepic | Tapir Industries">
-  <meta name="twitter:description" content="Reparamos celulares: cambio de pantallas y baterías y diagnóstico de fallas. Servicio en Tepic y San Cayetano; solicita una cotización.">
 </head>
 <body>
   
     <header>
       <div class="container"> 
-        <a href="/pages/menu.html">
+        <a href="../pages/menu.html">
           <img src="../img/atras.png" class="hd1 dark-image" title="Atras">
             <img src="../img/day/atras.png" class="hd1 light-image" title="Atras">
         </a>
@@ -1361,7 +1376,7 @@ animate();
 </center><br>
 
 <div class="text-center">  
-          <a href="/pages/celulares.html" class="btn-atras" style="
+          <a href="../pages/celulares.html" class="btn-atras" style="
             background-color: red; 
             color: white; 
             z-index: 1;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Servicios de reparación y soporte técnico | Tapir Industries</title>
+    <title>Menu</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,6 +181,33 @@
     }
 
     
+    /* Fondo modo claro */
+body {
+  background: var(--bg) url('../img/day.gif') 
+              no-repeat center center fixed;
+  background-size: cover;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+/* Fondo modo oscuro */
+:root[data-theme='dark'] body {
+  background: var(--bg) url('../img/not.gif') 
+              no-repeat center center fixed;
+  background-size: cover;
+}
+
+    body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(231, 231, 231, 0.2); /* capa clara */
+  z-index: -1;
+  transition: background 0.6s ease;
+}
+
+:root[data-theme='dark'] body::before {
+  background: rgba(0, 0, 0, 0.5); /* capa oscura */
+}
+
 /*  claro  */
 :root[data-theme='light'] .tooltip-text {
   background-color: rgba(0, 0, 0, 0.8);
@@ -502,21 +529,10 @@
             }
         }
     </style>
-  <meta name="description" content="Conoce los servicios de reparación de celulares, consolas e impresoras, mantenimiento de computadoras, diseño gráfico y desarrollo web en Tepic y San Cayetano.">
-  <link rel="canonical" href="https://tapirindustries.com/pages/menu.html">
-  <meta property="og:title" content="Servicios de reparación y soporte técnico | Tapir Industries">
-  <meta property="og:description" content="Conoce los servicios de reparación de celulares, consolas e impresoras, mantenimiento de computadoras, diseño gráfico y desarrollo web en Tepic y San Cayetano.">
-  <meta property="og:url" content="https://tapirindustries.com/pages/menu.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tapir Industries">
-  <meta property="og:image" content="https://tapirindustries.com/tapir.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Servicios de reparación y soporte técnico | Tapir Industries">
-  <meta name="twitter:description" content="Conoce los servicios de reparación de celulares, consolas e impresoras, mantenimiento de computadoras, diseño gráfico y desarrollo web en Tepic y San Cayetano.">
 </head>
 <body>
     <header>
-    <a href="/">
+    <a href="../index.html">
             <i data-lucide="arrow-big-left-dash" class="hd1 back-icon" title="Atrás" aria-hidden="true"></i>
           </a>
         <div class="header-top">
@@ -539,7 +555,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                         <div class="tooltip-container">
-                            <a class="card service-card-link" href="/pages/mantenimiento.html">
+                            <a class="card service-card-link" href="../pages/mantenimiento.html">
                         <div class="head">
                           <i data-lucide="wrench" class="service-icon" aria-hidden="true"></i>
                           <span>Mantenimiento</span>
@@ -555,7 +571,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                     <div class="tooltip-container">
-                        <a class="card service-card-link" href="/pages/celulares.html">
+                        <a class="card service-card-link" href="../pages/celulares.html">
                           <div class="head">
                             <i data-lucide="smartphone" class="service-icon" aria-hidden="true"></i>
                             <span>Reparaciones</span>
@@ -571,7 +587,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                     <div class="tooltip-container">
-                        <a class="card service-card-link" href="/pages/consolas.html">
+                        <a class="card service-card-link" href="../pages/consolas.html">
                         <div class="head">
                           <i data-lucide="gamepad-2" class="service-icon" aria-hidden="true"></i>
                           <span>Controles</span>
@@ -587,7 +603,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                     <div class="tooltip-container">
-                        <a class="card service-card-link" href="/pages/impresoras.html">
+                        <a class="card service-card-link" href="../pages/impresoras.html">
                         <div class="head">
                           <i data-lucide="printer" class="service-icon" aria-hidden="true"></i>
                           <span>Impresoras</span>
@@ -603,7 +619,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                     <div class="tooltip-container">
-                      <a class="card service-card-link" href="/pages/diseno.html">
+                      <a class="card service-card-link" href="../pages/diseno.html">
                         <div class="head">
                           <i data-lucide="palette" class="service-icon" aria-hidden="true"></i>
                           <span>Diseño gráfico</span>
@@ -619,7 +635,7 @@
             <div class="service-card-cell">
                 <div class="text-center">
                     <div class="tooltip-container">
-                      <a class="card service-card-link" href="/pages/desarrollo.html">
+                      <a class="card service-card-link" href="../pages/desarrollo.html">
                         <div class="head">
                           <i data-lucide="code-2" class="service-icon" aria-hidden="true"></i>
                           <span>Desarrollo Móvil y Web</span>
@@ -649,7 +665,7 @@
                         negocios y estudiantes de Tepic y San Cayetano. Empezamos reparando equipos pieza por pieza y
                         hoy acompañamos a nuestros clientes con mantenimiento, reparaciones, diseño y desarrollo digital.
                     </p>
-                    <a class="contact-chip contact-chip--primary about-link" href="/pages/fundadores.html">
+                    <a class="contact-chip contact-chip--primary about-link" href="../pages/fundadores.html">
                         <i data-lucide="users" aria-hidden="true"></i>
                         <span>Conoce al equipo</span>
                     </a>
@@ -2071,7 +2087,7 @@ animate();
 </center><br>
 
 <div class="text-center">  
-          <a href="/pages/menu.html" class="btn-atras" style="
+          <a href="../pages/menu.html" class="btn-atras" style="
             background-color: red; 
             color: white; 
             padding: 10px 20px; 

@@ -31,9 +31,9 @@
   /*background-color: #6366f1;*/
   background-color: #ffa600;
   border-radius: 10px;
-  display: flex;                /* Flexbox para centrar */
-  align-items: center;          /* Centra verticalmente */
-  justify-content: center;      /* Centra horizontalmente */
+  display: flex;                
+  align-items: center;          
+  justify-content: center;      
   margin-bottom: 20px;
 }
 .icon i {
@@ -365,6 +365,7 @@ footer:not(.fundadores-footer)::after,
   border-top: 1px solid rgba(255, 117, 31, 0.2);
   border-bottom: 1px solid rgba(255, 117, 31, 0.2);
   margin-top: 32px;
+  z-index: 1;
 }
 
 .photo-row {
