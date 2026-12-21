@@ -1,0 +1,71 @@
+Metadatos para buscadores (SEO)
+===============================
+
+Fecha: 21/12/2026
+
+1. Contexto
+-----------
+Revisión de lo que recibe Google desde https://tapirindustries.com. La página de
+inicio estaba bien; las interiores tenían títulos genéricos, sin descripción, y
+el sitemap apuntaba a direcciones que redirigen.
+
+2. Regla de direcciones
+-----------------------
+El dominio (Cloudflare) redirige "/pages/x.html" a "/pages/x" con un 308.
+Por eso el sitemap, la canónica y og:url van SIN ".html":
+
+  https://tapirindustries.com/pages/menu
+
+Los enlaces internos siguen con ".html" para que funcionen en local; el dominio
+los redirige.
+
+3. Qué se cambió
+----------------
+- public/sitemap.xml: direcciones sin ".html".
+- Título, descripción y canónica nuevos: menu, mantenimiento, celulares,
+  consolas.
+- Canónica agregada: diseno, desarrollo, impresoras, presupuesto.
+- fundadores: el título decía "Mantenimiento"; canónica y og:url corregidas.
+- index.html: <h1> invisible (clase "solo-lectores"). Si cambia el enfoque del
+  negocio, actualizarlo junto con el título.
+- noindex: menu3, menu-old, menuprin, mascota, carga. Siguen abriendo, pero se
+  pide a los buscadores que no las muestren.
+- public/404.html: página de error nueva. No existía ninguna.
+
+4. Al crear una página nueva
+----------------------------
+En <head>:
+  <title>Tema de la página | Tapir Industries</title>
+  <meta name="description" content="Una o dos frases, unos 150 caracteres.">
+  <link rel="canonical" href="https://tapirindustries.com/pages/nombre">
+Y agregar la misma dirección a public/sitemap.xml.
+
+Si es de prueba o interna:
+  <meta name="robots" content="noindex">
+y no ponerla en el sitemap.
+
+5. Sobre la página 404
+----------------------
+- Cloudflare Pages usa /404.html si existe. Sin ella trata el sitio como de una
+  sola página y responde el inicio con estado 200.
+- "npm run dev" y "npm run preview" no la usan para direcciones inexistentes;
+  solo se puede abrir directamente en /404.html.
+- Comprobar después de publicar: una dirección inventada debe mostrarla. Si
+  sigue saliendo el inicio, revisar la configuración del proyecto en Cloudflare.
+- Las direcciones cortas sin "/pages/" (por ejemplo /diseno) mostraban el inicio
+  y ahora mostrarán el 404. Si se quieren usar, se pueden redirigir con un
+  archivo public/_redirects, con una línea por dirección:
+      /diseno /pages/diseno 301
+
+6. Pendientes fuera del código
+------------------------------
+- Registrar el dominio en Google Search Console y enviar el sitemap.
+- Crear o revisar el Perfil de Negocio de Google (Maps y búsquedas locales).
+- Agregar www.tapirindustries.com en Cloudflare (no existía el 21/12/2026).
+
+7. Ideas para después
+---------------------
+- Etiquetas og: y twitter: en las páginas de servicio (vista previa al compartir
+  por WhatsApp o Facebook). Hoy solo las tienen inicio y fundadores.
+- Cambiar "Organization" por "LocalBusiness" en los datos estructurados del
+  inicio, con dirección y horario reales.
