@@ -1,8 +1,7 @@
 /* Script compartido de las páginas de servicio.
-   OJO: es un script clásico, NO un módulo. No debe usar "import": las páginas de
-   pages/ se sirven como archivos estáticos (GitHub Pages no pasa por Vite) y un
-   especificador bare no se puede resolver en el navegador. Por eso Lucide se carga
-   desde su build UMD por CDN y aquí solo se llama a createIcons(). */
+   Se enlaza con type="module" para que Vite lo incluya en el build; sin eso no se
+   publica y en el dominio no aparecen los iconos. Lucide se carga desde su build
+   UMD por CDN y aquí solo se llama a createIcons(). */
 (function () {
   'use strict';
 
