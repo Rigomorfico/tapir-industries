@@ -65,7 +65,7 @@ Puntos importantes:
 - Usa variables CSS como --bg, --text, --card, --accent, --muted, --glass y --transition.
 - El modo claro y oscuro se activan mediante el atributo data-theme en el elemento html.
 - El color del fondo cambia según el tema:
-  - Claro: usa la imagen day.gif como fondo.
+  - Claro: usa la imagen day.webp como fondo (ver notes/fondo-animado.txt).
   - Oscuro: usa la imagen not.gif como fondo.
 - La cabecera, las tarjetas y el footer adaptan colores según el tema.
 
@@ -140,7 +140,8 @@ El archivo carga varios scripts inline y uno externo:
 ------------------------
 - pages/menu.html: esta página.
 - css/menu.css: estilos externos relacionados con el menú.
-- img/day.gif y img/not.gif: fondos para los modos claro y oscuro.
+- css/fondo.css: fondo animado compartido con otras páginas.
+- img/day.webp e img/not.gif: fondos para los modos claro y oscuro.
 - img/sprite/tapir-idle.png: hoja de sprites del asistente (mini-tapir-widget).
 - pages/fundadores.html: enlazada desde la sección Nosotros ("Conoce al equipo").
 - pages/mantenimiento.html, pages/celulares.html, pages/consolas.html: destinos de las
@@ -262,6 +263,7 @@ P3. El bloqueo de DevTools perjudica a clientes reales.
     - No aporta seguridad: view-source, Ctrl+S o desactivar JS lo saltan.
     Recomendación: eliminarlo.
 
+[Resuelto el 21/12/2026 con img/day.webp, ver notes/fondo-animado.txt]
 P4. Rendimiento: img/day.gif pesa 7.4 MB y es el fondo del modo claro. Es el mayor problema de
     carga del sitio. Comprimir o sustituir por vídeo/imagen estática.
     Secundario: Bootstrap completo por CDN para media docena de utilidades del footer, y dos

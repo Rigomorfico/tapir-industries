@@ -1,0 +1,84 @@
+Fondo animado compartido y publicación
+======================================
+
+Fecha: 21/12/2026
+Archivo principal: css/fondo.css
+
+1. Contexto
+-----------
+- El fondo (day.gif / not.gif) estaba copiado dentro de varias páginas y en
+  css/menu.css. Cualquier cambio había que repetirlo en cada una.
+- day.gif pesa 7.4 MB; con conexión lenta tarda tanto que parece que falla.
+- Diseño, Desarrollo e Impresoras no tenían fondo animado.
+- No hace falta un framework: un CSS compartido basta, y el navegador guarda
+  la imagen en caché y la reutiliza entre páginas.
+
+2. Cómo funciona
+----------------
+Dos capas fijas detrás del contenido:
+
+  html::before   animación   z-index -2
+  body::before   velo        z-index -1
+
+- Claro: img/day.webp. Oscuro: img/not.gif. El tema lo marca
+  <html data-theme="light|dark">.
+- <body> queda transparente (selector ":root body", que gana a las reglas de
+  cada página y de Bootstrap).
+- Se usa position: fixed y no background-attachment: fixed, que iOS no respeta.
+- El velo se cambia con la variable --fondo-velo. css/servicio.css lo pone al
+  78 % de opacidad porque esas páginas tienen texto directo sobre el fondo.
+
+Páginas que lo usan (todas en pages/):
+  menu, menu3, celulares, consolas, mantenimiento, fundadores,
+  diseno, desarrollo, impresoras.
+
+Para agregarlo a otra página de pages/:
+  <link rel="stylesheet" href="../css/fondo.css">
+  y no ponerle "background" a body::before ni a html::before.
+
+Cambio de aspecto: en celulares, consolas, mantenimiento y fundadores el velo
+quedaba encima del texto (le faltaba z-index). Ahora va detrás, como en menu.
+
+3. Regenerar day.webp
+---------------------
+Si cambia day.gif (requiere ImageMagick):
+
+  magick img/day.gif -coalesce -quality 75 -define webp:method=4 img/day.webp
+
+Resultado actual: 30 cuadros, 2.1 MB (el GIF pesa 7.4 MB).
+day.gif se conserva porque menu-old.html y menuprin.html aún lo nombran.
+
+4. Regla para que algo no se pierda al publicar
+-----------------------------------------------
+"npm run dev" sirve todos los archivos del proyecto; "npm run build" solo copia
+los que Vite detecta. Por eso algo puede verse en la PC y no en el dominio.
+
+- Scripts propios: <script type="module" src="...">. Sin type="module" no se
+  publican. Así se corrigieron src/servicio.js (iconos y modo nocturno de
+  diseno, desarrollo e impresoras) y src/carga.js.
+- Imágenes usadas desde JavaScript: con import, no como texto.
+      import foto from '../img/foto.png';     // bien
+      const foto = '../img/foto.png';         // falta en el dominio
+  Así se corrigió pages/mascota.html (tapir y carcasas de color).
+- Imágenes en url() de CSS o en <img src> del HTML: Vite las detecta solo.
+
+Antes de publicar se puede revisar con:  npm run build  y  npm run preview
+
+5. Cómo se verificó
+-------------------
+Compilación local abierta en Edge sin ventana:
+- Las 9 páginas aplican la animación correcta en claro y oscuro.
+- mascota.html carga el sprite y los 5 colores de carcasa.
+- Vista de 390 px de ancho (simulada) en menu y diseno.
+No se probó en un iPhone ni en Safari reales.
+
+6. Pendientes
+-------------
+- pages/menuprin.html: rutas sin "../" (css, imágenes y fondos). Sin cambios.
+- pages/menu-old.html: el enlace a css/menu.css sin "../". Sin cambios.
+  Ninguna de las dos está enlazada desde otra página: decidir si se borran.
+- www.tapirindustries.com no existía el 21/12/2026. Se agrega en Cloudflare.
+- node_modules/ está subido al repositorio aunque figura en .gitignore.
+- Falta @media (prefers-reduced-motion: reduce) para las animaciones.
+- Opcional: "@view-transition { navigation: auto; }" en fondo.css funde una
+  página con la siguiente en navegadores compatibles. La animación reinicia.

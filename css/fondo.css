@@ -1,0 +1,67 @@
+/* ============================================================
+   Fondo animado compartido.
+   Usado por: menu, menu3, celulares, consolas, mantenimiento,
+   fundadores, diseno, desarrollo e impresoras (todos en pages/).
+
+   Para ponerlo en otra página de pages/ basta con enlazarlo:
+     <link rel="stylesheet" href="../css/fondo.css">
+   y que <html> tenga data-theme="light" o "dark".
+
+   Son dos capas fijas detrás del contenido:
+     html::before   la animación  (z-index -2)
+     body::before   el velo       (z-index -1)
+
+   Se usa una capa con position: fixed en vez de
+   background-attachment: fixed porque iOS no respeta lo segundo.
+
+   El velo se ajusta por página con la variable --fondo-velo
+   (ver css/servicio.css).
+
+   Detalles: notes/fondo-animado.txt
+   ============================================================ */
+
+/* Color liso mientras carga la imagen. */
+:root {
+  background-color: var(--bg, #ffffff);
+}
+
+/* <body> debe ser transparente o taparía las dos capas. El selector
+   ":root body" gana a las reglas "body { background }" de cada página
+   y de Bootstrap sin importar el orden en que se carguen. */
+:root body {
+  background: transparent;
+}
+
+:root::before,
+:root body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* evita saltos cuando el celular esconde su barra */
+  pointer-events: none;
+}
+
+/* Animación, tema claro. day.webp es la versión ligera de day.gif. */
+:root::before {
+  z-index: -2;
+  background: url("../img/day.webp") center / cover no-repeat;
+}
+
+/* Animación, tema oscuro. */
+:root[data-theme='dark']::before {
+  background-image: url("../img/not.gif");
+}
+
+/* Velo para que el texto se lea sobre la animación. */
+:root body::before {
+  z-index: -1;
+  background: var(--fondo-velo, rgba(228, 228, 228, 0.2));
+  transition: background-color 0.6s ease;
+}
+
+:root[data-theme='dark'] body::before {
+  background: var(--fondo-velo, rgba(0, 0, 0, 0.5));
+}

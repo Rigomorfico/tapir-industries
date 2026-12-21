@@ -555,7 +555,17 @@
     el hueco listo para enganchar animaciones propias cuando las tengas.
   </p>
 
-  <script>
+  <!-- type="module" + import: Vite copia las imágenes al publicar y pone su ruta final.
+       Una ruta escrita como texto ('../img/...') funciona con npm run dev pero no en
+       el dominio. Ver notes/fondo-animado.txt. -->
+  <script type="module">
+    import SHEET from '../img/sprite/tapir-idle-alpha.png';
+    import shellAmbar from '../img/sprite/carcasa.png';
+    import shellIndigo from '../img/sprite/carcasa-night.png';
+    import shellCeleste from '../img/sprite/carcasa-celeste.png';
+    import shellVerde from '../img/sprite/carcasa-verde.png';
+    import shellRosa from '../img/sprite/carcasa-rosa.png';
+
     (function () {
       const gb = document.getElementById('gb');
       const sprite = document.getElementById('sprite');
@@ -565,7 +575,6 @@
 
       /* Rejilla del sheet: 1536x1024 = 4 columnas x 2 filas de frames de 384x512.
          El span visible son los 256 px inferiores del frame. */
-      const SHEET = '../img/sprite/tapir-idle-alpha.png';
       const FW = 384, FH = 512, COLS = 4;
       const TARGET_CX = 192;   // centro horizontal dentro del span
       const TARGET_BY = 236;   // linea de suelo dentro del span de 256 px
@@ -603,11 +612,11 @@
       };
 
       const SHELLS = [
-        { id: 'ámbar', css: '#ffc107', src: '../img/sprite/carcasa.png' },
-        { id: 'índigo', css: '#5c6bc0', src: '../img/sprite/carcasa-night.png' },
-        { id: 'celeste', css: '#1b97af', src: '../img/sprite/carcasa-celeste.png' },
-        { id: 'verde', css: '#71e329', src: '../img/sprite/carcasa-verde.png' },
-        { id: 'rosa', css: '#fe3d7e', src: '../img/sprite/carcasa-rosa.png' }
+        { id: 'ámbar', css: '#ffc107', src: shellAmbar },
+        { id: 'índigo', css: '#5c6bc0', src: shellIndigo },
+        { id: 'celeste', css: '#1b97af', src: shellCeleste },
+        { id: 'verde', css: '#71e329', src: shellVerde },
+        { id: 'rosa', css: '#fe3d7e', src: shellRosa }
       ];
 
       const MESSAGES = [

@@ -24,6 +24,9 @@
   --linea: #000000;
   --panel: var(--blanco-palido);
   --transition: 250ms ease;
+  /* Velo sobre el fondo animado (fondo.css). Mas opaco que en el menu
+     porque estas paginas tienen titulos y texto sueltos sobre el fondo. */
+  --fondo-velo: rgba(255, 255, 255, 0.78);
 }
 
 /* Tema oscuro */
@@ -33,6 +36,7 @@
   --muted: #9aa6b2;
   --linea: var(--blanco-palido);
   --panel: #0b1220;
+  --fondo-velo: rgba(11, 18, 32, 0.78);
 }
 
 * {
