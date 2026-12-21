@@ -53,9 +53,20 @@ y no ponerla en el sitemap.
 - Comprobar después de publicar: una dirección inventada debe mostrarla. Si
   sigue saliendo el inicio, revisar la configuración del proyecto en Cloudflare.
 - Las direcciones cortas sin "/pages/" (por ejemplo /diseno) mostraban el inicio
-  y ahora mostrarán el 404. Si se quieren usar, se pueden redirigir con un
-  archivo public/_redirects, con una línea por dirección:
-      /diseno /pages/diseno 301
+  y ahora redirigen (301) a la página real gracias a public/_redirects. Cubre:
+  /menu, /mantenimiento, /celulares, /consolas, /impresoras, /diseno,
+  /desarrollo y /fundadores. Solo funciona en el dominio (Cloudflare), no con
+  "npm run dev". Para agregar otra, añadir una línea "/corta /pages/real 301".
+- Las páginas siguen usando como canónica la dirección con /pages/, y el
+  sitemap lista esas mismas; las cortas son solo atajos para compartir.
+
+5b. Catálogo en PDF
+-------------------
+- El PDF vivía en la raíz del proyecto y Vite no lo copiaba al publicar, así que
+  en /presupuesto el botón "Descargar PDF" y el visor daban 404 en el dominio.
+- Ahora está en public/catalogo-tapir.pdf (sin espacios ni acentos) y
+  presupuesto.html lo enlaza como /catalogo-tapir.pdf (líneas 127 y 135).
+- Para cambiar el catálogo: reemplazar ese archivo conservando el nombre.
 
 6. Pendientes fuera del código
 ------------------------------
