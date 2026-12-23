@@ -87,6 +87,25 @@
     .button:hover {
       background: #c07d02;
     }
+
+    .button-stack {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .button-catalog {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+    }
   /* block + margin auto: asi la imagen ocupa su propia linea y el logo
      animado cae debajo. Antes era inline y se ponia a su lado, que es lo
      que compensaba el <br>. */
@@ -245,14 +264,32 @@ footer {
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Reparación de computadoras y celulares en Tepic | Tapir Industries">
   <meta name="twitter:description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tapir Industries","url":"https://tapirindustries.com/","logo":"https://tapirindustries.com/tapir.png","telephone":"+523350476514","areaServed":["Tepic, Nayarit","San Cayetano, Nayarit"],"sameAs":["https://www.facebook.com/p/Tapir-Industries-61552082182452/","https://www.instagram.com/tapirindustries"]}</script>
-  <script type="module" crossorigin src="/assets/index-C6kb4ToU.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tapir Industries","url":"https://tapirindustries.com/","logo":"https://tapirindustries.com/tapir.png","telephone":"+523350476514","areaServed":["Tepic, Nayarit","San Cayetano, Nayarit"],"sameAs":["https://www.facebook.com/p/Tapir-Industries-61552082182452/","https://www.instagram.com/tapirindustries","https://www.tiktok.com/@tapir.industries"]}</script>
+  <style>
+    /* Texto presente en la página pero fuera de la vista. */
+    h1.solo-lectores {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-Cn5SOIxG.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="stylesheet" crossorigin href="/assets/style-CPJtZtqY.css">
 </head>
 <body>
  
 
     <main class="content">
+      <!-- Encabezado principal para Google y lectores de pantalla. No se ve:
+           el logo animado ya muestra el nombre. Ver notes/seo-metadatos.txt -->
+      <h1 class="solo-lectores">Tapir Industries: reparación de computadoras y celulares en Tepic</h1>
         <div class="container">
           <img src="/assets/tapir-dLu3kFz0.png" class="tp">
           <div class="logo logo-expandable" id="logoTI">
@@ -269,8 +306,13 @@ footer {
 
           <small>copyright © - 2026</small>
           <p>Mantenimiento<strong> atencion al cliente y soporte en general.</strong></p><br>
-          <a class="button" href="pages/menu.html" title="menu">INICIAR</a>
-          <a class="button" href="carga.html" title="sprite">SPRITE</a>
+          <div class="button-stack">
+            <div class="button-row">
+              <a class="button" href="pages/menu.html" title="menu">INICIAR</a>
+              <a class="button" href="carga.html" title="sprite">SPRITE</a>
+            </div>
+            <a class="button button-catalog" href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer" title="Abrir catálogo de Tapir Industries">CATÁLOGO</a>
+          </div>
           
         <!--center>
           <button type="button" class="btn" href="/pages/menu.html">

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Página de error 404. Cloudflare la muestra, con estado 404, cuando la
+       dirección no existe. Sin ella devolvía la página de inicio con estado 200.
+       Vive en public/ para copiarse tal cual, y usa rutas que empiezan con "/"
+       porque puede aparecer a cualquier profundidad. Ver notes/seo-metadatos.txt -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada | Tapir Industries</title>
+  <link rel="icon" href="/tapir.png">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      box-sizing: border-box;
+      text-align: center;
+      background: #0b1220;
+      color: #e6eef8;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    img { width: 120px; height: auto; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    p { margin: 0; color: #9aa6b2; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+    a {
+      padding: 10px 18px;
+      border: 2px solid #f8fafc;
+      background: #FFBD59;
+      color: #111827;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <img src="/tapir.png" alt="">
+  <h1>No encontramos esa página</h1>
+  <p>Puede que la dirección esté mal escrita o que la página ya no exista.</p>
+  <nav>
+    <a href="/">Ir al inicio</a>
+    <a href="/pages/menu">Ver servicios</a>
+  </nav>
+</body>
+</html>

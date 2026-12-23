@@ -88,6 +88,25 @@
     .button:hover {
       background: #c07d02;
     }
+
+    .button-stack {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .button-catalog {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+    }
   /* block + margin auto: asi la imagen ocupa su propia linea y el logo
      animado cae debajo. Antes era inline y se ponia a su lado, que es lo
      que compensaba el <br>. */
@@ -246,7 +265,7 @@ footer {
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Reparación de computadoras y celulares en Tepic | Tapir Industries">
   <meta name="twitter:description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tapir Industries","url":"https://tapirindustries.com/","logo":"https://tapirindustries.com/tapir.png","telephone":"+523350476514","areaServed":["Tepic, Nayarit","San Cayetano, Nayarit"],"sameAs":["https://www.facebook.com/p/Tapir-Industries-61552082182452/","https://www.instagram.com/tapirindustries"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tapir Industries","url":"https://tapirindustries.com/","logo":"https://tapirindustries.com/tapir.png","telephone":"+523350476514","areaServed":["Tepic, Nayarit","San Cayetano, Nayarit"],"sameAs":["https://www.facebook.com/p/Tapir-Industries-61552082182452/","https://www.instagram.com/tapirindustries","https://www.tiktok.com/@tapir.industries"]}</script>
   <style>
     /* Texto presente en la página pero fuera de la vista. */
     h1.solo-lectores {
@@ -285,8 +304,13 @@ footer {
 
           <small>copyright © - 2026</small>
           <p>Mantenimiento<strong> atencion al cliente y soporte en general.</strong></p><br>
-          <a class="button" href="pages/menu.html" title="menu">INICIAR</a>
-          <a class="button" href="carga.html" title="sprite">SPRITE</a>
+          <div class="button-stack">
+            <div class="button-row">
+              <a class="button" href="pages/menu.html" title="menu">INICIAR</a>
+              <a class="button" href="carga.html" title="sprite">SPRITE</a>
+            </div>
+            <a class="button button-catalog" href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer" title="Abrir catálogo de Tapir Industries">CATÁLOGO</a>
+          </div>
           
         <!--center>
           <button type="button" class="btn" href="/pages/menu.html">

@@ -120,6 +120,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       margin-left: auto;
       margin-right: 20px;
       z-index: 100000;
@@ -158,6 +159,14 @@
     }
     .toggle-btn:active{transform:scale(0.98)}
 
+    .catalog-link {
+      text-decoration: none;
+    }
+
+    .catalog-link:hover {
+      transform: translateY(-1px);
+    }
+
     .theme-icon{
       width:18px;
       height:18px;
@@ -188,8 +197,9 @@
 
 /*  claro  */
 :root[data-theme='light'] .tooltip-text {
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(15, 23, 42, 0.94);
   color: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
 }
 /*  claro  */
 :root[data-theme='light'] .toggle-btn{
@@ -205,8 +215,9 @@
 }
 /*oscuro*/
 :root[data-theme='dark'] .tooltip-text {
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #000;
+  background-color: rgba(241, 245, 249, 0.96);
+  color: #111827;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 
@@ -360,7 +371,7 @@
         @media (max-width: 480px) {
            .tooltip-text {
             visibility: visible;
-            opacity: 0.5;
+            opacity: 1;
         }
           div.logo{
             font-size: 45px;
@@ -524,6 +535,10 @@
                 <i data-lucide="sun" class="theme-icon theme-icon--sun" aria-hidden="true"></i>
                 <span id="toggleLabel">Modo nocturno</span>
             </button>
+            <a class="toggle-btn catalog-link" href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo de Tapir Industries" title="Catálogo">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>Catálogo</span>
+            </a>
         </div> 
     </header>
 
@@ -741,6 +756,10 @@
                 <a class="contact-chip" href="https://www.instagram.com/tapirindustries" aria-label="Instagram de Tapir Industries">
                     <i data-lucide="at-sign" aria-hidden="true"></i>
                     <span>@tapirindustries</span>
+                </a>
+                <a class="contact-chip" href="https://www.tiktok.com/@tapir.industries?_r=1&_t=ZS-9CSafjUSnqu" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Tapir Industries">
+                    <i data-lucide="music-2" aria-hidden="true"></i>
+                    <span>TikTok @tapir.industries</span>
                 </a>
             </div>
         </div>

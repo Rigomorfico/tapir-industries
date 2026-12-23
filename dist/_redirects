@@ -1,0 +1,11 @@
+# Redirecciones de Cloudflare Pages (se copia tal cual a dist/_redirects).
+# Nombres cortos -> ruta real. Ver notes/seo-metadatos.txt.
+# Formato: origen destino codigo
+/menu          /pages/menu          301
+/mantenimiento /pages/mantenimiento 301
+/celulares     /pages/celulares     301
+/consolas      /pages/consolas      301
+/impresoras    /pages/impresoras    301
+/diseno        /pages/diseno        301
+/desarrollo    /pages/desarrollo    301
+/fundadores    /pages/fundadores    301
